@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  color: #f8f8f8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Isometric perspective */
+.isometric {
+  transform: rotateX(60deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+}
+
+/* Room base */
+.room-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Floor tile effect */
+.floor {
+  background: 
+    linear-gradient(45deg, #16213e 25%, transparent 25%),
+    linear-gradient(-45deg, #16213e 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #0f3460 75%),
+    linear-gradient(-45deg, transparent 75%, #0f3460 75%);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 0, 30px -30px, 0px 30px;
+}
+
+/* Wall styling */
+.wall-left {
+  background: linear-gradient(180deg, #0f3460 0%, #16213e 100%);
+  transform: rotateY(90deg) translateZ(-150px);
+}
+
+.wall-back {
+  background: linear-gradient(180deg, #1a1a2e 0%, #0f3460 100%);
+  transform: translateZ(-150px);
+}
+
+/* Object hover */
+.room-object {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.room-object:hover {
+  transform: translateY(-10px) scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* Desk CSS */
+.desk {
+  position: relative;
+  width: 200px;
+  height: 120px;
+}
+
+.desk-top {
+  position: absolute;
+  width: 200px;
+  height: 100px;
+  background: linear-gradient(135deg, #8b5a2b 0%, #5d3a1a 100%);
+  border-radius: 4px;
+  transform: translateZ(60px);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.desk-leg {
+  position: absolute;
+  width: 10px;
+  height: 60px;
+  background: #5d3a1a;
+}
+
+/* Monitor CSS */
+.monitor {
+  position: relative;
+  width: 120px;
+  height: 80px;
+}
+
+.monitor-screen {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  border: 3px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.monitor-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,255,136,0.1), transparent);
+  pointer-events: none;
+}
+
+.monitor-stand {
+  width: 20px;
+  height: 30px;
+  background: #333;
+  margin: 0 auto;
+}
+
+.monitor-base {
+  width: 40px;
+  height: 8px;
+  background: #333;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* Chair CSS */
+.chair {
+  position: relative;
+  width: 60px;
+  height: 100px;
+}
+
+.chair-seat {
+  width: 50px;
+  height: 45px;
+  background: linear-gradient(135deg, #e94560, #c73e54);
+  border-radius: 4px;
+}
+
+.chair-back {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #e94560, #c73e54);
+  border-radius: 4px 4px 0 0;
+  margin-bottom: 5px;
+}
+
+.chair-leg {
+  width: 6px;
+  height: 25px;
+  background: #333;
+}
+
+/* Plant CSS */
+.plant {
+  position: relative;
+  width: 40px;
+  height: 60px;
+}
+
+.pot {
+  width: 30px;
+  height: 25px;
+  background: linear-gradient(135deg, #c73e54, #8b2942);
+  border-radius: 4px 4px 8px 8px;
+  margin: 0 auto;
+}
+
+.leaves {
+  font-size: 30px;
+  text-align: center;
+}
+
+/* Bookshelf CSS */
+.bookshelf {
+  background: linear-gradient(135deg, #8b5a2b, #5d3a1a);
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.book {
+  height: 30px;
+  border-radius: 2px;
+  margin: 2px;
+}
+
+/* Poster/Frame CSS */
+.frame {
+  background: #333;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.frame-content {
+  background: linear-gradient(135deg, #e94560, #ffd700);
+  border-radius: 2px;
+}
+
+/* Coffee mug */
+.mug {
+  width: 20px;
+  height: 22px;
+  background: #f8f8f8;
+  border-radius: 4px 4px 6px 6px;
+  position: relative;
+}
+
+.mug-handle {
+  position: absolute;
+  right: -8px;
+  top: 4px;
+  width: 8px;
+  height: 12px;
+  border: 3px solid #f8f8f8;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Keyboard */
+.keyboard {
+  width: 80px;
+  height: 30px;
+  background: #333;
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  padding: 4px;
+}
+
+.key {
+  background: #444;
+  border-radius: 2px;
+}
+
+/* Mouse */
+.mouse {
+  width: 18px;
+  height: 28px;
+  background: #333;
+  border-radius: 10px 10px 12px 12px;
+}
+
+/* Info card */
+.info-card {
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 300px;
+}
+
+/* Ambient lighting */
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* Header overlay */
+.header-overlay {
+  background: linear-gradient(180deg, rgba(26,26,46,0.9) 0%, transparent 100%);
+}
+
+/* CSS tooltip */
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  background: rgba(26,26,46,0.95);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  z-index: 100;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+}
+
+.room-object:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}

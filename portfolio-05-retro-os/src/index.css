@@ -1,0 +1,481 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'MS Sans Serif', Tahoma, sans-serif;
+  font-size: 11px;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+}
+
+/* Disable text selection for OS feel */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* OS Button styles */
+.os-button {
+  background: #c0c0c0;
+  border: none;
+  padding: 4px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+.os-button:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  padding: 5px 11px 3px 13px;
+}
+
+.os-button:focus {
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}
+
+/* Window title bar */
+.title-bar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: white;
+  padding: 3px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.title-bar.inactive {
+  background: linear-gradient(90deg, #808080, #b0b0b0);
+}
+
+/* Title bar buttons */
+.title-bar-button {
+  width: 16px;
+  height: 14px;
+  background: #c0c0c0;
+  border: none;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-bar-button:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+/* Window container */
+.window {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  position: absolute;
+}
+
+/* Window body */
+.window-body {
+  padding: 8px;
+}
+
+/* Sunken container - for text areas, lists */
+.sunken {
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  padding: 4px;
+}
+
+/* Menu bar */
+.menu-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #808080;
+}
+
+.menu-item {
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: #000080;
+  color: white;
+}
+
+/* Desktop icon */
+.desktop-icon {
+  width: 64px;
+  text-align: center;
+  cursor: pointer;
+  padding: 4px;
+  color: white;
+  text-shadow: 1px 1px 1px black;
+}
+
+.desktop-icon:hover,
+.desktop-icon.selected {
+  background: rgba(0, 0, 128, 0.5);
+}
+
+.desktop-icon img,
+.desktop-icon .icon-placeholder {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 4px;
+}
+
+/* Taskbar */
+.taskbar {
+  background: #c0c0c0;
+  box-shadow: inset 0 1px 0 #ffffff;
+  border-top: 1px solid #808080;
+}
+
+/* Start button */
+.start-button {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  padding: 2px 6px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+.start-button:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+/* Progress bar */
+.progress-bar {
+  background: #ffffff;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  height: 16px;
+  padding: 2px;
+}
+
+.progress-bar-fill {
+  background: repeating-linear-gradient(
+    90deg,
+    #000080,
+    #000080 8px,
+    #c0c0c0 8px,
+    #c0c0c0 10px
+  );
+  height: 100%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+::-webkit-scrollbar-button {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+/* ========================================
+   ENHANCED RETRO EFFECTS
+   ======================================== */
+
+/* CRT screen effect */
+.crt-effect {
+  position: relative;
+}
+
+.crt-effect::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.15) 100%);
+  z-index: 9998;
+}
+
+/* Scanlines overlay */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  z-index: 9999;
+  animation: scanline-flicker 0.1s infinite;
+}
+
+@keyframes scanline-flicker {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}
+
+/* Raised border (like buttons) */
+.raised {
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+.raised:active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+}
+
+/* Boot screen effects */
+@keyframes boot-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.98; }
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.boot-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Text glow for terminal */
+.text-glow {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+/* Retro text selection */
+::selection {
+  background: #000080;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: #000080;
+  color: #ffffff;
+}
+
+/* Window shake animation */
+@keyframes window-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.window-shake {
+  animation: window-shake 0.1s ease-in-out;
+}
+
+/* Desktop icon wobble on selection */
+@keyframes icon-wobble {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.icon-selected {
+  animation: icon-wobble 0.3s ease-in-out;
+}
+
+/* Taskbar button active state */
+.taskbar-button-active {
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080 !important;
+  background: #dfdfdf !important;
+}
+
+/* Start menu slide animation */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slide-up 0.15s ease-out;
+}
+
+/* Boot progress shimmer */
+@keyframes progress-shimmer {
+  0% { background-position: 0 0; }
+  100% { background-position: 200px 0; }
+}
+
+.progress-shimmer {
+  animation: progress-shimmer 1s linear infinite;
+}
+
+/* Matrix rain for boot sequence */
+@keyframes matrix-fall {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.matrix-char {
+  animation: matrix-fall 2s linear infinite;
+}
+
+/* Typewriter cursor */
+@keyframes typewriter-cursor {
+  0%, 50% { border-color: currentColor; }
+  51%, 100% { border-color: transparent; }
+}
+
+.typewriter-cursor {
+  border-right: 2px solid;
+  animation: typewriter-cursor 1s step-end infinite;
+}
+
+/* Link hover effect */
+a {
+  transition: color 0.15s ease;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -2px;
+}
+
+/* Custom font for monospace elements */
+.font-pixel {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  letter-spacing: -0.5px;
+}
+
+/* Tooltip style */
+.os-tooltip {
+  position: absolute;
+  background: #ffffcc;
+  border: 1px solid #000000;
+  padding: 2px 4px;
+  font-size: 11px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 10000;
+}
+
+/* System tray icon hover */
+.tray-icon {
+  padding: 2px;
+  cursor: pointer;
+}
+
+.tray-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Desktop wallpaper patterns */
+.wallpaper-gradient {
+  background: linear-gradient(180deg, #008080 0%, #004040 100%);
+}
+
+.wallpaper-clouds {
+  background: #008080;
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 60%, rgba(255,255,255,0.05) 0%, transparent 40%);
+}
+
+/* Disabled state */
+.os-disabled {
+  color: #808080;
+  text-shadow: 1px 1px #ffffff;
+  pointer-events: none;
+}
+
+/* Loading spinner retro style */
+@keyframes hourglass-spin {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hourglass-spin {
+  animation: hourglass-spin 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Checkbox and radio button retro styles */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  background: #ffffff;
+  border: none;
+  box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+  cursor: pointer;
+  position: relative;
+}
+
+input[type="radio"] {
+  border-radius: 50%;
+}
+
+input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -2px;
+  left: 1px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+input[type="radio"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 7px;
+  height: 7px;
+  background: #000000;
+  border-radius: 50%;
+}

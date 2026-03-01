@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0d1117;
+  color: #c9d1d9;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Graph background pattern */
+.graph-bg {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(88, 166, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(163, 113, 247, 0.03) 0%, transparent 50%);
+}
+
+/* Node styling */
+.node {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.node:hover {
+  filter: brightness(1.2);
+}
+
+.node-core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.node-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.node:hover .node-glow {
+  opacity: 1;
+}
+
+/* Connection lines */
+.connection {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: lineDraw 1s ease-out forwards;
+}
+
+@keyframes lineDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Node card */
+.node-card {
+  background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.node-card.active {
+  border-color: #58a6ff;
+  box-shadow: 0 0 30px rgba(88, 166, 255, 0.2);
+}
+
+/* Category badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badge-blue {
+  background: rgba(88, 166, 255, 0.15);
+  color: #58a6ff;
+}
+
+.badge-purple {
+  background: rgba(163, 113, 247, 0.15);
+  color: #a371f7;
+}
+
+.badge-green {
+  background: rgba(63, 185, 80, 0.15);
+  color: #3fb950;
+}
+
+.badge-orange {
+  background: rgba(219, 109, 40, 0.15);
+  color: #db6d28;
+}
+
+.badge-pink {
+  background: rgba(219, 97, 162, 0.15);
+  color: #db61a2;
+}
+
+/* Info panel */
+.info-panel {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 16px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #58a6ff;
+}
+
+/* Grid pattern for canvas */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(48, 54, 61, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48, 54, 61, 0.5) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Selection ring */
+.selection-ring {
+  stroke-dasharray: 8 4;
+  animation: rotateDash 10s linear infinite;
+}
+
+@keyframes rotateDash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Mini map */
+.minimap {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 200px;
+  height: 150px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.minimap-viewport {
+  position: absolute;
+  border: 2px solid #58a6ff;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Link styling */
+.graph-link {
+  fill: none;
+  stroke-opacity: 0.6;
+  transition: stroke-opacity 0.3s ease;
+}
+
+.graph-link:hover {
+  stroke-opacity: 1;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: #8b949e;
+}
+
+.breadcrumb-item {
+  color: #58a6ff;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-item:hover {
+  color: #a371f7;
+}
+
+/* Search highlight */
+.highlight {
+  background: rgba(88, 166, 255, 0.3);
+  padding: 0 2px;
+  border-radius: 2px;
+}

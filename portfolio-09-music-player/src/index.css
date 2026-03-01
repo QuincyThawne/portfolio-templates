@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #121212;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #535353;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b3b3b3;
+}
+
+/* Audio visualizer bars */
+.visualizer-bar {
+  background: linear-gradient(180deg, #1db954, #1ed760);
+  border-radius: 2px;
+  animation: visualize 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes visualize {
+  from { transform: scaleY(0.3); }
+  to { transform: scaleY(1); }
+}
+
+/* Progress bar */
+.progress-track {
+  background: #535353;
+  border-radius: 2px;
+  height: 4px;
+  cursor: pointer;
+  position: relative;
+}
+
+.progress-track:hover {
+  height: 6px;
+}
+
+.progress-fill {
+  background: #1db954;
+  height: 100%;
+  border-radius: 2px;
+  position: relative;
+}
+
+.progress-track:hover .progress-fill {
+  background: #1ed760;
+}
+
+.progress-thumb {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.progress-track:hover .progress-thumb {
+  opacity: 1;
+}
+
+/* Album cover shadow */
+.album-shadow {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+/* Hover card effect */
+.hover-card {
+  transition: background-color 0.3s ease;
+}
+
+.hover-card:hover {
+  background-color: #282828;
+}
+
+/* Playing animation */
+.playing-icon {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 14px;
+}
+
+.playing-icon span {
+  width: 3px;
+  background: #1db954;
+  border-radius: 1px;
+  animation: playing 0.5s ease-in-out infinite alternate;
+}
+
+.playing-icon span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.playing-icon span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+@keyframes playing {
+  from { height: 4px; }
+  to { height: 14px; }
+}
+
+/* Sidebar link */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  color: #b3b3b3;
+  transition: color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  color: #fff;
+}
+
+.sidebar-link.active {
+  color: #fff;
+  background: #282828;
+}
+
+/* Green button */
+.btn-green {
+  background: #1db954;
+  color: #000;
+  font-weight: 600;
+  padding: 12px 32px;
+  border-radius: 500px;
+  transition: all 0.2s ease;
+}
+
+.btn-green:hover {
+  background: #1ed760;
+  transform: scale(1.04);
+}
+
+/* Playlist grid */
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+}

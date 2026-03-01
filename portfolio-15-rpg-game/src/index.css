@@ -1,0 +1,270 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cinzel', serif;
+  background-color: #1a1c2c;
+  color: #f4f4f4;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* RPG Panel */
+.rpg-panel {
+  background: linear-gradient(180deg, #262b44 0%, #1f2337 100%);
+  border: 3px solid #3a4466;
+  border-radius: 8px;
+  position: relative;
+}
+
+.rpg-panel::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 205, 117, 0.1);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Corner decorations */
+.panel-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #ffcd75;
+  border-style: solid;
+}
+
+.panel-corner.tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+.panel-corner.tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+.panel-corner.bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+.panel-corner.br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+/* Stat bars */
+.stat-bar {
+  height: 20px;
+  background: #1a1c2c;
+  border: 2px solid #3a4466;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.stat-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-bar.health .stat-bar-fill {
+  background: linear-gradient(180deg, #ff8a8a, #ff6b6b);
+}
+
+.stat-bar.mana .stat-bar-fill {
+  background: linear-gradient(180deg, #7bb8e0, #5b9bd5);
+}
+
+.stat-bar.xp .stat-bar-fill {
+  background: linear-gradient(180deg, #88d488, #66bb6a);
+}
+
+/* Item rarity colors */
+.rarity-legendary {
+  color: #ff9ff3;
+  text-shadow: 0 0 10px #ff9ff3;
+}
+
+.rarity-epic {
+  color: #a55eea;
+  text-shadow: 0 0 8px #a55eea;
+}
+
+.rarity-rare {
+  color: #4dabf7;
+  text-shadow: 0 0 6px #4dabf7;
+}
+
+.rarity-common {
+  color: #868e96;
+}
+
+/* Inventory slot */
+.inventory-slot {
+  width: 60px;
+  height: 60px;
+  background: #1a1c2c;
+  border: 2px solid #3a4466;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.inventory-slot:hover {
+  border-color: #ffcd75;
+  transform: scale(1.05);
+}
+
+.inventory-slot.legendary {
+  border-color: #ff9ff3;
+  box-shadow: 0 0 10px rgba(255, 159, 243, 0.3);
+}
+
+.inventory-slot.epic {
+  border-color: #a55eea;
+  box-shadow: 0 0 8px rgba(165, 94, 234, 0.3);
+}
+
+.inventory-slot.rare {
+  border-color: #4dabf7;
+  box-shadow: 0 0 6px rgba(77, 171, 247, 0.3);
+}
+
+/* Quest item */
+.quest-item {
+  background: linear-gradient(180deg, #262b44 0%, #1f2337 100%);
+  border: 2px solid #3a4466;
+  border-left: 4px solid;
+  padding: 12px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quest-item:hover {
+  background: #2d3352;
+  transform: translateX(4px);
+}
+
+.quest-item.main {
+  border-left-color: #ffcd75;
+}
+
+.quest-item.side {
+  border-left-color: #4dabf7;
+}
+
+.quest-item.completed {
+  border-left-color: #66bb6a;
+  opacity: 0.7;
+}
+
+/* Button RPG style */
+.rpg-button {
+  background: linear-gradient(180deg, #3a4466 0%, #262b44 100%);
+  border: 2px solid #ffcd75;
+  color: #ffcd75;
+  padding: 10px 20px;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rpg-button:hover {
+  background: linear-gradient(180deg, #4a5476 0%, #363b54 100%);
+  box-shadow: 0 0 15px rgba(255, 205, 117, 0.3);
+}
+
+.rpg-button:active {
+  transform: scale(0.98);
+}
+
+/* Tooltip */
+.rpg-tooltip {
+  position: absolute;
+  background: #1a1c2c;
+  border: 2px solid #ffcd75;
+  border-radius: 4px;
+  padding: 12px;
+  min-width: 200px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Dialogue box */
+.dialogue-box {
+  background: rgba(26, 28, 44, 0.95);
+  border: 3px solid #ffcd75;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Achievement badge */
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(90deg, rgba(255, 205, 117, 0.1), transparent);
+  border-left: 3px solid #ffcd75;
+}
+
+/* Pixel font for numbers */
+.pixel-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+}
+
+/* Map markers */
+.map-marker {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  animation: float 3s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.map-marker.current {
+  background: #ffcd75;
+  box-shadow: 0 0 10px #ffcd75;
+}
+
+.map-marker.completed {
+  background: #66bb6a;
+}
+
+.map-marker.locked {
+  background: #868e96;
+  opacity: 0.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1c2c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a4466;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffcd75;
+}
